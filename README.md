@@ -40,18 +40,16 @@ docker compose up -d --build     # http://localhost:8080
 API nativa con recarga: `cd api && npm run dev` (lee `api/.env` con `DATABASE_URL` a
 `127.0.0.1:5434` y `PORT=3002`).
 
-## Prod (179.43.120.103, `/opt/docker/cesarbritez`) — pasos manuales, una sola vez
+## Test (VPS)
+
+`vps/test/docker-compose.yml` (+ `.env.example`): sitio y API contra la base `aberturas_test`, en
+`127.0.0.1:8081`, en `/opt/docker/cesarbritez-web-test/` con el repo clonado en `./repo`.
+Verificar con `api/test/smoke.sh http://127.0.0.1:8081`.
+
+## Prod (179.43.120.103, `/opt/docker/cesarbritez`)
 
 El compose real vive en el host, fuera del repo (plantilla: `vps/docker-compose.yml`).
+Pasos exactos para activar el catálogo (una sola vez), con rollback: **`vps/PROD-CATALOGO.md`**.
 
-1. Backup de la base, como siempre antes de tocar prod.
-2. Habilitar el rol con un secreto nuevo:
-   `docker exec aberturas-db psql -U postgres -c "ALTER ROLE web_catalogo LOGIN PASSWORD '<secreto>'"`
-3. En `/opt/docker/cesarbritez/.env`: `WEB_CATALOGO_DB_PASS=<secreto>`.
-4. En `/opt/docker/cesarbritez/docker-compose.yml`: agregar al servicio `web` el volumen
-   `/var/lib/docker-data/aberturas/uploads/productos:/usr/share/nginx/html/uploads/productos:ro`
-   y el servicio `web-api` (copiar de `vps/docker-compose.yml`).
-5. `git -C web pull && docker compose up -d --build web web-api`
-6. Verificar: `curl -s https://cesarbritez.com.ar/api/health` → `{"ok":true}`.
-
-Deploys siguientes: `git -C web pull && docker compose up -d --build web web-api`.
+Deploys siguientes: `git -C web pull && docker compose build web web-api && docker compose up -d web web-api`,
+y `api/test/smoke.sh https://cesarbritez.com.ar`.

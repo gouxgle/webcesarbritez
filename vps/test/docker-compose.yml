@@ -1,0 +1,39 @@
+# Entorno de TEST del sitio + catálogo en el VPS (base aberturas_test del PG de prod).
+# Vive en /opt/docker/cesarbritez-web-test/ con el repo clonado en ./repo.
+# Se publica solo en 127.0.0.1:8081 (nginx del host hace de proxy para el subdominio de test).
+name: cesarbritez-web-test
+
+services:
+  web:
+    build: ./repo
+    container_name: cesarbritez-web-test
+    restart: unless-stopped
+    mem_limit: 64m
+    ports:
+      - "127.0.0.1:8081:80"
+    volumes:
+      # Solo imágenes de productos (ruta que espera nginx.conf), :ro
+      - /opt/docker/aberturas-test/uploads/productos:/usr/share/nginx/html/uploads/productos:ro
+    networks:
+      - webtest
+
+  api:
+    build: ./repo/api
+    container_name: cesarbritez-web-test-api
+    restart: unless-stopped
+    mem_limit: 128m
+    environment:
+      DATABASE_URL: postgres://web_catalogo_test:${WEB_CATALOGO_TEST_DB_PASS}@aberturas-db:5432/aberturas_test
+      TZ: America/Argentina/Buenos_Aires
+    networks:
+      webtest:
+        # nginx.conf (sin cambios) resuelve "cesarbritez-api": el alias solo vale en esta red
+        aliases:
+          - cesarbritez-api
+      # Para llegar a aberturas-db. SIN alias: no choca con la API de prod
+      cesarbritez_default: {}
+
+networks:
+  webtest:
+  cesarbritez_default:
+    external: true

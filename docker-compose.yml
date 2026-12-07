@@ -1,5 +1,5 @@
 # Entorno local / de prueba. En prod el compose real es /opt/docker/cesarbritez/docker-compose.yml
-# (plantilla en vps-config/cesarbritez/docker-compose.yml).
+# (plantilla en vps/docker-compose.yml; test en vps/test/, ver vps/PROD-CATALOGO.md).
 services:
   web:
     build: .

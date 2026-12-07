@@ -1,6 +1,6 @@
 # Entorno de TEST del sitio + catálogo en el VPS (base aberturas_test del PG de prod).
 # Vive en /opt/docker/cesarbritez-web-test/ con el repo clonado en ./repo.
-# Se publica solo en 127.0.0.1:8081 (nginx del host hace de proxy para el subdominio de test).
+# Se publica solo en 127.0.0.1:8082 (nginx del host hace de proxy para el subdominio de test).
 name: cesarbritez-web-test
 
 services:
@@ -10,7 +10,7 @@ services:
     restart: unless-stopped
     mem_limit: 64m
     ports:
-      - "127.0.0.1:8081:80"
+      - "127.0.0.1:8082:80"
     volumes:
       # Solo imágenes de productos (ruta que espera nginx.conf), :ro
       - /opt/docker/aberturas-test/uploads/productos:/usr/share/nginx/html/uploads/productos:ro

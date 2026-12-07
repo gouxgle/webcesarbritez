@@ -43,8 +43,8 @@ API nativa con recarga: `cd api && npm run dev` (lee `api/.env` con `DATABASE_UR
 ## Test (VPS)
 
 `vps/test/docker-compose.yml` (+ `.env.example`): sitio y API contra la base `aberturas_test`, en
-`127.0.0.1:8081`, en `/opt/docker/cesarbritez-web-test/` con el repo clonado en `./repo`.
-Verificar con `api/test/smoke.sh http://127.0.0.1:8081`.
+`127.0.0.1:8082`, en `/opt/docker/cesarbritez-web-test/` con el repo clonado en `./repo`.
+Verificar con `api/test/smoke.sh http://127.0.0.1:8082`.
 
 ## Prod (179.43.120.103, `/opt/docker/cesarbritez`)
 

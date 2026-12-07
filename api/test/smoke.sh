@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Smoke test del catálogo. Uso: api/test/smoke.sh BASE_URL   (ej. http://127.0.0.1:8081)
+# Smoke test del catálogo. Uso: api/test/smoke.sh BASE_URL   (ej. http://127.0.0.1:8082)
 set -uo pipefail
 
 BASE="${1:-}"

@@ -1,8 +1,8 @@
 # Activar el catálogo online en prod
 
 Pasos manuales, una sola vez, en el VPS (`/opt/docker/cesarbritez`). **No se ejecutan hasta que
-el catálogo esté probado en test** (`vps/test/docker-compose.yml`, puerto 127.0.0.1:8081; probarlo
-con `api/test/smoke.sh http://127.0.0.1:8081`).
+el catálogo esté probado en test** (`vps/test/docker-compose.yml`, puerto 127.0.0.1:8082; probarlo
+con `api/test/smoke.sh http://127.0.0.1:8082`).
 
 La plantilla del stack es `vps/docker-compose.yml`. Lo que cambia respecto del compose real:
 

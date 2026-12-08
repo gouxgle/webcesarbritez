@@ -192,6 +192,35 @@ function toast(texto) {
   toastTimer = setTimeout(() => t.remove(), 2400);
 }
 
+/* Promedia el color del borde de la imagen en un canvas chico y compartido.
+   Si el canvas queda "sucio" (otro origen) no hace nada y queda el fondo del CSS. */
+let canvasMuestra;
+function muestrearBorde(img, aplicar) {
+  const tarea = () => {
+    try {
+      const w0 = img.naturalWidth, h0 = img.naturalHeight;
+      if (!w0 || !h0) return;
+      const k = 48 / Math.max(w0, h0);
+      const w = Math.max(2, Math.round(w0 * k)), h = Math.max(2, Math.round(h0 * k));
+      canvasMuestra ||= document.createElement('canvas');
+      canvasMuestra.width = w; canvasMuestra.height = h;
+      const ctx = canvasMuestra.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(img, 0, 0, w, h);
+      const d = ctx.getImageData(0, 0, w, h).data;
+      let r = 0, g = 0, b = 0, c = 0;
+      const sumar = (x, y) => {
+        const o = (y * w + x) * 4;
+        if (d[o + 3] < 128) return;
+        r += d[o]; g += d[o + 1]; b += d[o + 2]; c++;
+      };
+      for (let x = 0; x < w; x++) { sumar(x, 0); sumar(x, h - 1); }
+      for (let y = 1; y < h - 1; y++) { sumar(0, y); sumar(w - 1, y); }
+      if (c) aplicar(`rgb(${Math.round(r / c)},${Math.round(g / c)},${Math.round(b / c)})`);
+    } catch { /* canvas contaminado: queda el fondo por defecto */ }
+  };
+  if (window.requestIdleCallback) requestIdleCallback(tarea, { timeout: 500 }); else setTimeout(tarea, 0);
+}
+
 /* ── Galería: pista con scroll-snap (swipe en móvil), miniaturas en escritorio ── */
 function galeria(p, etiqueta) {
   const imgs = p.imagenes;
@@ -223,10 +252,14 @@ function galeria(p, etiqueta) {
     });
     slide.addEventListener('mouseleave', () => { img.style.transformOrigin = ''; });
     pista.append(slide);
-    thumbs?.append(el('button.gal__thumb', {
+    const thumb = thumbs ? el('button.gal__thumb', {
       type: 'button', 'aria-label': `Ver imagen ${i + 1}`,
       onclick: () => pista.scrollTo({ left: i * pista.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }),
-    }, [el('img', { src, alt: '', loading: 'lazy' })]));
+    }, [el('img', { src, alt: '', loading: 'lazy' })]) : null;
+    if (thumb) thumbs.append(thumb);
+    // Fondo del slide (y miniatura) = color promedio del borde de la foto
+    const pintar = () => muestrearBorde(img, (c) => { slide.style.backgroundColor = c; if (thumb) thumb.style.backgroundColor = c; });
+    if (img.complete && img.naturalWidth) pintar(); else img.addEventListener('load', pintar, { once: true });
   });
 
   let raf;

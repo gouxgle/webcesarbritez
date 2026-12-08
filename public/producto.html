@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Producto — César Brítez Aberturas</title>
   <meta name="description" content="Consultá precio y disponibilidad por WhatsApp." />
   <meta property="og:title" content="Producto — César Brítez Aberturas" />
@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="stylesheet" href="/css/catalogo.css" />
 </head>
-<body class="pagina-cat">
+<body class="pagina-cat pagina-ficha">
 
   <!-- NAV -->
   <nav class="nav nav--solid" id="nav">
@@ -39,15 +39,22 @@
 
   <main class="cat-main cat-main--ficha">
     <div class="container" id="ficha" aria-live="polite">
-      <div class="ficha ficha--cargando" aria-hidden="true">
-        <div class="gal"><div class="gal__main sk-bloque"></div></div>
-        <div class="ficha__info"><div class="sk"></div><div class="sk"></div><div class="sk sk--corto"></div></div>
-        <div class="caja"><div class="sk"></div><div class="sk sk--corto"></div></div>
+      <div class="ficha-sk" aria-hidden="true">
+        <div class="sk ficha-sk__migas"></div>
+        <div class="ficha ficha--cargando">
+          <div class="ficha-sk__gal sk-bloque"></div>
+          <div class="ficha-sk__info">
+            <div class="sk ficha-sk__chip"></div>
+            <div class="sk ficha-sk__tit"></div>
+            <div class="sk ficha-sk__tit sk--corto"></div>
+            <div class="ficha-sk__tiles"><div class="sk-bloque"></div><div class="sk-bloque"></div><div class="sk-bloque"></div><div class="sk-bloque"></div></div>
+            <div class="sk-bloque ficha-sk__caja"></div>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="container">
-      <section class="relacionados" id="relacionados" hidden></section>
-    </div>
+    <section id="franja"></section>
+    <section class="relacionados" id="relacionados" aria-label="Productos relacionados" hidden></section>
   </main>
 
   <!-- FOOTER -->

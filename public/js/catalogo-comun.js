@@ -47,8 +47,12 @@ export function badge(etiqueta) {
   return el(`span.badge.badge--${etiqueta}`, { text: ETIQUETAS[etiqueta] });
 }
 
+/** Solo rutas propias de productos o URLs https; cualquier otra cosa no se muestra. */
+export const imagenSegura = (src) =>
+  typeof src === 'string' && (src.startsWith('/uploads/productos/') || src.startsWith('https://'));
+
 export function imagenProducto(src, alt, clase = 'pcard__img') {
-  if (!src) return el(`div.${clase}.img-vacia`, { 'aria-hidden': 'true' }, [iconoAbertura()]);
+  if (!imagenSegura(src)) return el(`div.${clase}.img-vacia`, { 'aria-hidden': 'true' }, [iconoAbertura()]);
   return el(`img.${clase}`, { src, alt, loading: 'lazy', decoding: 'async' });
 }
 
